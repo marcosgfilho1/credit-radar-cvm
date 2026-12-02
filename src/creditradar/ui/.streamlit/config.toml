@@ -1,0 +1,22 @@
+# Tema do painel (docs/design_painel.md). `creditradar serve` roda o Streamlit a partir desta pasta.
+[theme]
+base = "light"
+primaryColor = "#1D5C47"
+backgroundColor = "#F4F6F1"
+secondaryBackgroundColor = "#E7ECE4"
+textColor = "#17212E"
+borderColor = "#C8D2C5"
+showWidgetBorder = true
+baseRadius = "4px"
+font = "Libre Franklin:https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&display=swap, sans-serif"
+headingFontWeights = [600, 600, 600, 600, 600, 600]
+linkColor = "#1D5C47"
+
+[theme.sidebar]
+backgroundColor = "#E7ECE4"
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"

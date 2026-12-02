@@ -1,0 +1,16 @@
+.env
+.venv/
+*.db
+*.sqlite
+.cache/
+*.zip
+exports/
+__pycache__/
+.pytest_cache/
+data/
+*.db-journal
+*.db.lock
+.ruff_cache/
+*.egg-info/
+build/
+dist/
