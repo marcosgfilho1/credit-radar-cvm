@@ -8,9 +8,9 @@ Tudo roda a partir de um clone limpo: os dados vêm direto de `dados.cvm.gov.br`
 
 ## Requisitos
 
-- Python 3.11 ou mais recente.
-- Internet para baixar os arquivos da CVM: cerca de 90 MB para 2024 e 2025.
+- Python 3.11 a 3.15 e Git.
 - Windows, macOS ou Linux. Não precisa de Docker nem de banco de dados externo.
+- Internet para baixar os arquivos da CVM: cerca de 90 MB no uso rápido abaixo (2024 e 2025) e cerca de 170 MB na carteira da demonstração (2023 a 2026). O banco local da carteira ocupa cerca de 120 MB.
 
 ## Instalação
 
@@ -36,7 +36,7 @@ python -m venv .venv
 python -m pip install -e ".[dev]"
 ```
 
-Se o PowerShell bloquear a ativação, rode `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` na mesma janela e tente de novo. No macOS e no Linux, a ativação é `source .venv/bin/activate`.
+Se o PowerShell bloquear a ativação, rode `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` na mesma janela e tente de novo. No Windows, ao instalar o Python pelo python.org, marque a opção que adiciona o `python.exe` ao PATH. No macOS e no Linux, use `python3 -m venv .venv` para criar o ambiente e `source .venv/bin/activate` para ativá-lo.
 
 ## Uso rápido
 
@@ -64,11 +64,11 @@ creditradar metrics --cvm-code 18821
 creditradar serve
 ```
 
-O primeiro comando cria o banco em `data/creditradar.db`. O segundo baixa o cadastro da CVM e inclui a Motiva (CVM 18821) na lista de acompanhamento. O terceiro baixa cadastro, ITR e DFP dos anos pedidos e grava as linhas dessa companhia, o que leva cerca de um minuto na primeira vez. Rodar o `sync` de novo só consulta a CVM e informa "sem mudanças" se nada mudou. O último comando abre o painel em `http://localhost:8501`; encerre com Ctrl+C.
+O primeiro comando cria o banco em `data/creditradar.db`. O segundo baixa o cadastro da CVM e inclui a Motiva (CVM 18821) na lista de acompanhamento. O terceiro baixa cadastro, ITR e DFP dos anos pedidos e grava as linhas dessa companhia, o que leva menos de um minuto na primeira vez, conforme a conexão. Rodar o `sync` de novo só consulta a CVM e informa "sem mudanças" se nada mudou. O último comando abre o painel em `http://localhost:8501`; encerre com Ctrl+C.
 
 ## Carteira da demonstração
 
-Para carregar as 15 companhias da demonstração, execute na pasta do projeto depois da instalação. O primeiro acesso baixa os dados públicos de 2023 a 2026, o que leva alguns minutos.
+Para carregar as 15 companhias da demonstração, execute na pasta do projeto depois da instalação. O primeiro acesso baixa os dados públicos de 2023 a 2026, cerca de 170 MB, e leva por volta de dois minutos.
 
 ```powershell
 creditradar init-db
@@ -163,7 +163,7 @@ Arquivo que a CVM ainda não publicou, como a DFP do ano corrente, gera aviso, n
 
 ## Indicadores de crédito
 
-Depois do `sync`, `creditradar metrics --cvm-code 18821 --last 5` mostra os últimos 12 meses da Motiva (valores em R$ milhões):
+Depois do `sync`, `creditradar metrics --cvm-code 18821 --last 5` mostra os últimos 12 meses da Motiva (valores em R$ milhões). Trecho da saída:
 
 ```text
                                           4T24          1T25          2T25          3T25          4T25
@@ -218,7 +218,7 @@ Os testes de aceite com dados reais baixam os arquivos da CVM. Um deles instala 
 $env:CREDITRADAR_LIVE = "1"; python -m pytest -m live
 ```
 
-O CI do GitHub Actions roda Ruff e os testes offline no Windows e no Linux, com Python 3.11 e 3.12. Os testes com dados reais são disparados manualmente na aba Actions, também no Windows e no Linux.
+O CI do GitHub Actions roda Ruff e os testes offline no Windows, no macOS e no Linux, com Python 3.11 a 3.15. Os testes com dados reais são disparados manualmente na aba Actions, nos três sistemas, com Python 3.11 e 3.15.
 
 ## Estrutura
 
